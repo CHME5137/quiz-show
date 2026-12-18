@@ -121,7 +121,7 @@ footer.credit{margin-top:22px;font-size:13px;color:var(--dim);text-align:center}
     </div>
   </header>
 
-  <p class="rules"><span class="rs"><b>Pick any square</b></span><span class="rs">Work out your answer <b>before</b> you look</span><span class="rs">Then reveal it and <b>mark yourself honestly</b></span><span class="rs"><b>Final:</b> wager up to your score</span><span class="rt"><b>Take turns</b> choosing a square</span><span class="rt"><b>Both teams</b> write an answer</span><span class="rt"><b>60 seconds</b>, then hold them up together</span><span class="rt">Each right answer <b>scores the value</b></span><span class="rt"><b>Final:</b> wager up to your score</span></p>
+  <p class="rules"><span class="rs"><b>Pick any square</b></span><span class="rs">Work out your answer <b>before</b> you look</span><span class="rs">Then reveal it and <b>mark yourself honestly</b></span><span class="rs"><b>Final:</b> wager up to your score</span><span class="rt"><b>Take turns</b> choosing a square</span><span class="rt"><b>Both teams</b> write an answer</span><span class="rt"><b>60 seconds</b>, then read them out</span><span class="rt">Each right answer <b>scores the value</b></span><span class="rt"><b>Final:</b> wager up to your score</span></p>
 
   <div class="scroll"><div id="board" aria-label="Quiz board"></div></div>
 
@@ -236,7 +236,7 @@ np.linspace(300, 800, 11)</code></pre>`,
   {id:'mc2', lo:3, v:200, cls:true,
    q:`For kinetic Monte Carlo, what do you have to ensure the range is for the Δ<i>t</i> time step?`,
    a:`Δ<i>t</i> = ln(1/<i>u</i>′)/<i>Q</i>, and <i>u</i>′ must be uniform on <b>(0, 1]</b>: never zero, because ln(1/0) is infinite. NumPy's generator gives [0, 1), where zero is possible, so use <b>1 − <i>u</i>′</b>, or let NumPy draw it: <code>rng.exponential(1/Q)</code>.<p class="note">Also: use the <i>Q</i> of the state you're in, before the event, and a different random number from the one that picked the event.</p>`,
-   w:`“Any number between 0 and 1.” One time in a million you get zero, and the time step blows up.`,
+   w:`“Any number between 0 and 1.” One time in a very large number you get zero, and the time step blows up.`,
    src:'Lecture 10'},
   {id:'mc3', lo:3, v:300,
    q:`Rates per day: rabbit born 6, rabbit eaten 3.2, fox born 32, fox dies 8, in that order. Your uniform random number is <i>u</i> = 0.5. Which event happens? And what's the mean time until the next one?`,
@@ -253,7 +253,7 @@ np.linspace(300, 800, 11)</code></pre>`,
    src:'Unix tutorial; Lecture 5'},
   {id:'lx2', lo:4, v:200, cls:true,
    q:`How do you view the last 3 lines of a text file, in the terminal? And how would you do it with <code>grep</code>?`,
-   a:`<b><code>tail -n 3 file.txt</code></b> (or <code>tail -3</code>). <code>grep</code> picks lines by what's in them, not where they are, so to see the last 3 lines that match, pipe it: <code>grep "pattern" file.txt | tail -n 3</code>.`,
+   a:`<b><code>tail -n 3 file.txt</code></b> (or <code>tail -3</code>). <code>grep</code> picks lines by what's in them, not where they are, so to see the last 3 lines that match, pipe it: <code>grep "pattern" file.txt | tail -n 3</code>. This is a bit of a cheat: it's still <code>tail</code> that gets the last three lines, and <code>grep</code> doesn't help with that.`,
    w:`<code>grep -3 …</code>. That prints 3 lines of context around every match.`,
    host:`tail is the answer that scores; the grep pipe is the discussion.`,
    src:'Unix tutorial; Lecture 5'},
@@ -272,12 +272,12 @@ np.linspace(300, 800, 11)</code></pre>`,
    src:'Lectures 6, 8 and 9'},
   {id:'gt2', lo:5, v:200, cls:true,
    q:`What commands are equivalent to <code>git pull</code>?`,
-   a:`<b><code>git fetch</code> then <code>git merge</code></b>: download the new commits, then merge the upstream branch (say <code>origin/main</code>) into yours. With <code>--rebase</code> (or <code>pull.rebase</code> set), it's fetch then rebase.`,
-   w:`<code>git fetch</code> alone. It downloads the commits but doesn't change your files or your branch.`,
+   a:`<b><code>git fetch</code> then <code>git merge</code></b>: download the new commits, then merge the upstream branch (say <code>origin/main</code>) into yours. And <code>git pull --rebase</code> (or <code>pull.rebase</code> set) is equivalent to <code>git fetch</code> then <code>git rebase</code>.`,
+   w:`<code>git fetch</code> alone. That would download the commits but doesn't change your files or your branch.`,
    src:'Lectures 6 and 9'},
   {id:'gt3', lo:5, v:300, cls:true,
    q:`What is the 40-character-long string that identifies a branch in git?`,
-   a:`A trick: it identifies a <b>commit</b>, not a branch. It's the <b>SHA-1 hash</b> of the commit: its snapshot, its parent(s), its author and its message. A branch is only a movable label that points at one commit's hash. The first 7 characters are usually enough to name it.`,
+   a:`A trick question! (by accident): it identifies a <b>commit</b>, not a branch. It's the <b>SHA-1 hash</b> of the commit: its snapshot, its parent(s), its author and its message. A branch is only a movable label that points at one commit's hash. The first 7 characters are usually enough to name it.`,
    w:`“The branch ID.” Branch names are labels you choose; the hash belongs to the commit.`,
    host:`Score “commit hash” or “SHA”. Saying it names a commit, not a branch, is the full answer.`,
    src:'Lecture 6 (the Git Parable)'},
@@ -315,8 +315,8 @@ np.linspace(300, 800, 11)</code></pre>`,
    host:`Both needed.`,
    src:'Lecture 14'},
   {id:'md3', lo:7, v:300,
-   q:`Will the underwater kite's electronics overheat? You've split the heat path into four parts: convection through the gas, conduction along the beam, conduction through the hull, convection into the sea. Your team has two days. How do you work, and why?`,
-   a:`<b>Make an assumption and carry on.</b> Get a rough version of every part working and assemble the whole model first. Then find out which parts matter (a sensitivity analysis will tell you) and refine only those. The class's intuition about which route dominates wasn't reliable enough to skip this.`,
+   q:`You want to determine whether the underwater kite's electronics overheat. You've split the heat path into four parts: convection through the gas, conduction along the beam, conduction through the hull, convection into the sea. Your team has two days. How do you work, and why?`,
+   a:`<b>Get a rough version of every part working and assemble the whole model first.</b> Then find out which parts matter (a sensitivity analysis will tell you) and refine only those. The class's intuition about which route dominates wasn't reliable enough to skip this.<p class="note">We also noted that you could split your team up to work on different parts at the same time, then get together to assemble the final model.</p>`,
    w:`“Perfect the most important part first.” You can't know which part that is until the whole thing runs.`,
    src:'Lecture 16'},
 
